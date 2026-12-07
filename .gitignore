@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Secrets
+.env
+.env.*
+*.key
+
+# Flow outputs and caches
+runs/
+.eda_agent_cache/
+
+# Local tool settings
+.claude/
+.vscode/
+.idea/
