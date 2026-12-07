@@ -1,0 +1,16 @@
+{
+  "name": "mult16",
+  "top": "mult16",
+  "verilog_files": [
+    "mult16.v"
+  ],
+  "clock_port": "clk",
+  "clock_period": 4.71,
+  "io_delay_fraction": 0.2,
+  "description": "16x16 signed/unsigned multiplier, registered I/O",
+  "baseline": {},
+  "calibration": {
+    "base_period": 5.547,
+    "factor": 0.85
+  }
+}

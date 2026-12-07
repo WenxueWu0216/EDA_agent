@@ -1,0 +1,16 @@
+{
+  "name": "uart",
+  "top": "uart",
+  "verilog_files": [
+    "uart.v"
+  ],
+  "clock_port": "clk",
+  "clock_period": 1.48,
+  "io_delay_fraction": 0.2,
+  "description": "UART TX/RX with 16x oversampling, parity and majority-vote receiver",
+  "baseline": {},
+  "calibration": {
+    "base_period": 1.738,
+    "factor": 0.85
+  }
+}

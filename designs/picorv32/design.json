@@ -1,0 +1,17 @@
+{
+  "name": "picorv32",
+  "top": "picorv32_top",
+  "verilog_files": [
+    "picorv32.v",
+    "picorv32_top.v"
+  ],
+  "clock_port": "clk",
+  "clock_period": 2.69,
+  "io_delay_fraction": 0.2,
+  "description": "PicoRV32 RV32I core (YosysHQ), native memory interface",
+  "baseline": {},
+  "calibration": {
+    "base_period": 3.164,
+    "factor": 0.85
+  }
+}

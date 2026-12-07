@@ -1,0 +1,16 @@
+{
+  "name": "fifo",
+  "top": "fifo",
+  "verilog_files": [
+    "fifo.v"
+  ],
+  "clock_port": "clk",
+  "clock_period": 2.66,
+  "io_delay_fraction": 0.2,
+  "description": "16x32 synchronous FIFO with running checksum on the read port",
+  "baseline": {},
+  "calibration": {
+    "base_period": 3.125,
+    "factor": 0.85
+  }
+}

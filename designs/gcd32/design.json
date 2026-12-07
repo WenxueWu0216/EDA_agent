@@ -1,0 +1,16 @@
+{
+  "name": "gcd32",
+  "top": "gcd32",
+  "verilog_files": [
+    "gcd32.v"
+  ],
+  "clock_port": "clk",
+  "clock_period": 2.03,
+  "io_delay_fraction": 0.2,
+  "description": "Iterative 32-bit GCD (subtract and swap)",
+  "baseline": {},
+  "calibration": {
+    "base_period": 2.383,
+    "factor": 0.85
+  }
+}

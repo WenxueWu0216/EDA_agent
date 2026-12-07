@@ -1,0 +1,16 @@
+{
+  "name": "sorter8",
+  "top": "sorter8",
+  "verilog_files": [
+    "sorter8.v"
+  ],
+  "clock_port": "clk",
+  "clock_period": 7.57,
+  "io_delay_fraction": 0.2,
+  "description": "Bitonic sorter for eight 8-bit keys",
+  "baseline": {},
+  "calibration": {
+    "base_period": 8.906,
+    "factor": 0.85
+  }
+}

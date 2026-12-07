@@ -1,0 +1,16 @@
+{
+  "name": "fir8",
+  "top": "fir8",
+  "verilog_files": [
+    "fir8.v"
+  ],
+  "clock_port": "clk",
+  "clock_period": 7.04,
+  "io_delay_fraction": 0.2,
+  "description": "8-tap FIR filter, 12-bit samples and programmable coefficients",
+  "baseline": {},
+  "calibration": {
+    "base_period": 8.281,
+    "factor": 0.85
+  }
+}

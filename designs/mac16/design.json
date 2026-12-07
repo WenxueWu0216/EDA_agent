@@ -1,0 +1,16 @@
+{
+  "name": "mac16",
+  "top": "mac16",
+  "verilog_files": [
+    "mac16.v"
+  ],
+  "clock_port": "clk",
+  "clock_period": 4.78,
+  "io_delay_fraction": 0.2,
+  "description": "16x16 multiply-accumulate, 40-bit accumulator with saturation",
+  "baseline": {},
+  "calibration": {
+    "base_period": 5.625,
+    "factor": 0.85
+  }
+}

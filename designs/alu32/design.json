@@ -1,0 +1,16 @@
+{
+  "name": "alu32",
+  "top": "alu32",
+  "verilog_files": [
+    "alu32.v"
+  ],
+  "clock_port": "clk",
+  "clock_period": 5.05,
+  "io_delay_fraction": 0.2,
+  "description": "32-bit ALU: add/sub/logic/shifts/compare and a 16x16 multiply",
+  "baseline": {},
+  "calibration": {
+    "base_period": 5.938,
+    "factor": 0.85
+  }
+}
