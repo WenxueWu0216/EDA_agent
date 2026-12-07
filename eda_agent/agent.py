@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .config import DesignSpec, FlowSettings
-from .flow import Flow, FlowResult
+from .flow import Flow, FlowResult, error_summary
 from .guard import EQUIVALENT, Guard, Metrics
 from .policy import Context, HistoryItem, Policy
 from .runlog import RoundRecord, RunLog
@@ -43,7 +43,7 @@ class Agent:
             worst = t.worst_paths(1)
             rec.top_path = worst[0].summary() if worst else None
         if not res.ok:
-            rec.reasons.append(f"flow failed: {res.error.strip().splitlines()[-1] if res.error else 'unknown'}")
+            rec.reasons.append(f"flow failed: {error_summary(res.error)}")
         return rec
 
     def run(self, spec: DesignSpec, out_log: str | Path | None = None) -> AgentResult:

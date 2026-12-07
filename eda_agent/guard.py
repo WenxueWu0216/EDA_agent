@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Protocol
 
 from .config import DesignSpec
-from .flow import LIB_FILE, DockerRunner, FlowResult
+from .flow import LIB_FILE, DockerRunner, FlowResult, error_summary
 
 EQUIVALENT = "equivalent"
 NOT_EQUIVALENT = "not_equivalent"
@@ -166,7 +166,7 @@ class Guard:
             v.reasons.append("RTL changed; only constraints and flow settings may be edited")
             return v
         if not result.ok or result.timing is None:
-            v.reasons.append(f"flow failed: {result.error.strip().splitlines()[-1] if result.error else 'unknown'}")
+            v.reasons.append(f"flow failed: {error_summary(result.error)}")
             return v
 
         cand = Metrics.from_result(result)

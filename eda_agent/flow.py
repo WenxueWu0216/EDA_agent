@@ -140,7 +140,7 @@ class OrfsFlow:
 
         result = FlowResult(ok=proc.returncode == 0, run_dir=run_dir, runtime_s=round(runtime, 1))
         if proc.returncode != 0:
-            result.error = _tail(run_dir / "flow.log") or _tail(run_dir / "signoff.log") or proc.stderr[-2000:]
+            result.error = _tail(run_dir / "flow.log", 200) or _tail(run_dir / "signoff.log") or proc.stderr[-2000:]
             return result
 
         result.timing = parse_signoff_log((run_dir / "signoff.log").read_text())
@@ -156,6 +156,15 @@ class OrfsFlow:
         if not self.keep_databases:
             _prune(run_dir / "orfs")
         return result
+
+
+def error_summary(error: str) -> str:
+    """One line for logs: the first tool [ERROR ...] message if there is one, else the last line."""
+    lines = [ln.strip() for ln in (error or "").splitlines() if ln.strip()]
+    for ln in lines:
+        if "[ERROR" in ln:
+            return ln
+    return lines[-1] if lines else "unknown"
 
 
 def _tail(path: Path, n: int = 40) -> str:

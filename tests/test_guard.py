@@ -97,3 +97,12 @@ endmodule
     out = strip_unconnected_instances(net)
     assert "TAP_TAPCELL" not in out and "FILLER" not in out
     assert "u1 (.A(a), .Y(y))" in out
+
+
+def test_error_summary_prefers_tool_error_line():
+    from eda_agent.flow import error_summary
+
+    log = "[INFO GRT-0001] start\n[ERROR DPL-0038] Utilization greater than 100%\nmake: *** Error 2\nmake: Leaving directory"
+    assert error_summary(log) == "[ERROR DPL-0038] Utilization greater than 100%"
+    assert error_summary("a\nlast line\n") == "last line"
+    assert error_summary("") == "unknown"
