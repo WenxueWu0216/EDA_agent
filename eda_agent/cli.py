@@ -1,4 +1,4 @@
-"""Command line interface: `eda-agent {flow,equiv,run,benchmark,summary}`."""
+"""Command line interface: `eda-agent {flow,equiv,run,benchmark,calibrate,summary}`."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .agent import Agent
 from .benchmark import discover, run_benchmark
+from .calibrate import calibrate
 from .config import DesignSpec
 from .flow import DEFAULT_IMAGE, DockerRunner, OrfsFlow
 from .guard import Guard, YosysAbcEquivalence
@@ -91,6 +92,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--jobs", type=int, default=2)
     _add_agent_opts(p)
 
+    p = sub.add_parser("calibrate", help="set a design's target clock from its baseline")
+    p.add_argument("designs", nargs="+")
+    p.add_argument("--factor", type=float, default=0.85,
+                   help="target = factor * fastest period the baseline closes (default 0.85)")
+    p.add_argument("--write", action="store_true", help="store the target in design.json")
+    p.add_argument("--jobs", type=int, default=2)
+    _add_common(p)
+
     p = sub.add_parser("summary", help="print the summary table for a results directory")
     p.add_argument("results_dir")
     p.add_argument("--format", choices=["md", "csv"], default="md")
@@ -121,6 +130,18 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"wns": t.wns, "tns": t.tns, "hold_wns": t.hold_wns, "area": t.area,
                           "runtime_s": res.runtime_s,
                           "worst_paths": [p.summary() for p in t.worst_paths(3)]}, indent=2))
+        return 0
+
+    if args.cmd == "calibrate":
+        from concurrent.futures import ThreadPoolExecutor
+
+        flow = OrfsFlow(DockerRunner(args.image), stop_after=args.stop_after)
+        specs = [DesignSpec.load(d) for d in args.designs]
+        work = Path(args.work_dir) / "calibrate"
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            results = list(pool.map(lambda s: calibrate(flow, s, work / s.name, args.factor, args.write), specs))
+        for r in results:
+            print(f"{r['design']:10s} base={r['base_period']:.3f}ns target={r['target_period']:.2f}ns")
         return 0
 
     if args.cmd == "run":

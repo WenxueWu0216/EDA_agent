@@ -131,6 +131,7 @@ class DesignSpec:
     io_delay_fraction: float = 0.2
     description: str = ""
     baseline: dict[str, Any] = field(default_factory=dict)
+    calibration: dict[str, Any] = field(default_factory=dict)
     root: Path = Path(".")
 
     @classmethod
