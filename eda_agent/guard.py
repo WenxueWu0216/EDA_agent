@@ -29,17 +29,17 @@ def equivalence_script(spec: DesignSpec, netlist: str, rtl_dir: str = "/rtl",
                        aig_out: str = "/work/miter.aig") -> str:
     """Yosys script that builds a sequential miter between RTL and a gate netlist.
 
-    The RTL side goes through Yosys' generic (technology independent) front-end
-    only; the netlist side gets its cell behaviour from the liberty file. Both
-    sides start from an all-zero register state, and ABC's `dprove` then proves
-    the miter output is never asserted.
+    The reference side is the RTL through Yosys' generic synthesis without ABC
+    or technology mapping, so none of the knobs the agent controls touch it and
+    RTL don't-cares ('x) are resolved the same way the flow resolves them. The
+    netlist side gets its cell behaviour from the liberty file. Both sides start
+    from an all-zero register state and ABC's `dprove` must show the miter
+    output is never asserted.
     """
     files = " ".join(f"{rtl_dir}/{f}" for f in spec.verilog_files)
     return f"""
 read_verilog -sv {files}
-synth -flatten -top {spec.top} -run :fine
-memory_map
-techmap; opt -fast
+synth -flatten -top {spec.top} -noabc
 async2sync; dffunmap; setundef -zero -init
 rename -top gold
 design -stash gold
@@ -61,6 +61,14 @@ techmap; aigmap; opt_clean
 setundef -zero
 write_aiger -zinit {aig_out}
 """
+
+
+_UNCONNECTED = re.compile(r"^\s*\w+\s+\S+\s*\(\s*\);\s*$", re.M)
+
+
+def strip_unconnected_instances(netlist: str) -> str:
+    """Drop instances with no pins connected (tap/fill cells have no liberty model)."""
+    return _UNCONNECTED.sub("", netlist)
 
 
 def parse_abc_verdict(text: str) -> str:
@@ -88,7 +96,8 @@ class YosysAbcEquivalence:
         netlist = Path(netlist).resolve()
         work = netlist.parent / f"equiv_{netlist.stem}"
         work.mkdir(exist_ok=True)
-        (work / "miter.ys").write_text(equivalence_script(spec, f"/net/{netlist.name}"))
+        (work / "netlist.v").write_text(strip_unconnected_instances(netlist.read_text()))
+        (work / "miter.ys").write_text(equivalence_script(spec, "/work/netlist.v"))
         script = (
             "yosys -q -l /work/yosys.log /work/miter.ys > /dev/null 2>&1 || "
             "{ echo YOSYS_FAILED; tail -5 /work/yosys.log; exit 0; }; "
@@ -97,12 +106,13 @@ class YosysAbcEquivalence:
         try:
             proc = self.runner.run(
                 script,
-                mounts=[(spec.root, "/rtl", True), (netlist.parent, "/net", True), (work, "/work", False)],
+                mounts=[(spec.root, "/rtl", True), (work, "/work", False)],
                 timeout=self.timeout, log_path=work / "abc.log")
         except subprocess.TimeoutExpired:
             return UNDECIDED, f"timed out after {self.timeout:.0f}s"
         out = proc.stdout + proc.stderr
-        (work / "miter.aig").unlink(missing_ok=True)
+        for tmp in ("miter.aig", "netlist.v"):
+            (work / tmp).unlink(missing_ok=True)
         if "YOSYS_FAILED" in out:
             return ERROR, out.strip()[-500:]
         return parse_abc_verdict(out), out.strip().splitlines()[-1] if out.strip() else ""

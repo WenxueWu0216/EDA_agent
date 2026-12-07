@@ -2,7 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from eda_agent.guard import EQUIVALENT, NOT_EQUIVALENT, UNDECIDED, Guard, Metrics, equivalence_script, parse_abc_verdict
+from eda_agent.guard import (EQUIVALENT, NOT_EQUIVALENT, UNDECIDED, Guard, Metrics, equivalence_script,
+                             parse_abc_verdict, strip_unconnected_instances)
 from eda_agent.flow import FlowResult
 
 from fakes import FakeChecker, ModelFlow
@@ -81,6 +82,18 @@ def test_abc_verdicts(text, verdict):
 def test_equivalence_script_uses_rtl_and_liberty(spec):
     ys = equivalence_script(spec, "/net/synth.v")
     assert "read_verilog -sv /rtl/top.v" in ys
-    assert "synth -flatten -top top -run :fine" in ys
+    assert "synth -flatten -top top -noabc" in ys
     assert "read_liberty -ignore_miss_func" in ys
     assert "miter -equiv" in ys and "write_aiger -zinit" in ys
+
+
+def test_strip_unconnected_instances():
+    net = """module top(a, y);
+ sky130_fd_sc_hd__inv_1 u1 (.A(a), .Y(y));
+ sky130_fd_sc_hd__tapvpwrvgnd_1 TAP_TAPCELL_ROW_0_0 ();
+ sky130_fd_sc_hd__fill_2 FILLER_0_1 ( );
+endmodule
+"""
+    out = strip_unconnected_instances(net)
+    assert "TAP_TAPCELL" not in out and "FILLER" not in out
+    assert "u1 (.A(a), .Y(y))" in out
