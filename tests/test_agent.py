@@ -103,3 +103,12 @@ def test_rules_skip_tried_configs(spec):
     ctx.tried.add(ctx.settings.with_changes(first.changes).key())
     second = RuleBasedPolicy().propose(ctx)
     assert second.changes != first.changes
+
+
+def test_rules_do_not_retry_a_rejected_edit(spec):
+    from eda_agent.policy import HistoryItem
+    ctx = _ctx(spec)
+    ctx.history.append(HistoryItem(1, {"abc_area": False}, False, -0.9, ["no timing improvement"]))
+    ctx.settings = ctx.settings.with_changes({"setup_slack_margin": 0.1})
+    p = RuleBasedPolicy().propose(ctx)
+    assert p.changes != {"abc_area": False}

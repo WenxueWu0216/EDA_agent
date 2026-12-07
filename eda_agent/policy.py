@@ -122,11 +122,15 @@ class RuleBasedPolicy:
 
     def propose(self, ctx: Context) -> Proposal | None:
         rejections: dict[tuple[str, ...], int] = {}
+        rejected_exact = []
         for h in ctx.history:
             if not h.accepted:
                 rejections[_family(h.changes)] = rejections.get(_family(h.changes), 0) + 1
+                rejected_exact.append(h.changes)
         for changes, why in self.candidates(ctx):
             if rejections.get(_family(changes), 0) >= self.max_family_rejections:
+                continue
+            if changes in rejected_exact:  # same edit already failed on an earlier base
                 continue
             try:
                 new = ctx.settings.with_changes(changes)
