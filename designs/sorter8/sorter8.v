@@ -1,4 +1,4 @@
-// Combinational bitonic sorter for eight 8-bit keys, registered at input and output.
+// Bitonic sorting network for eight 8-bit keys (ascending), registered at input and output.
 module sorter8 (
     input  wire        clk,
     input  wire        rst_n,
@@ -11,35 +11,31 @@ module sorter8 (
         else keys_q <= keys_in;
     end
 
-    reg [7:0] v [0:7];
-    reg [7:0] t;
-    integer i, j, k, l;
+    // st holds the 7 network columns; column s, lane i is st[s*64 + i*8 +: 8].
+    wire [7*64-1:0] st;
+    assign st[63:0] = keys_q;
 
-    always @(*) begin
-        for (i = 0; i < 8; i = i + 1)
-            v[i] = keys_q[i*8 +: 8];
-        for (k = 2; k <= 8; k = k * 2) begin
-            for (j = k / 2; j > 0; j = j / 2) begin
-                for (i = 0; i < 8; i = i + 1) begin
-                    l = i ^ j;
-                    if (l > i) begin
-                        if ((((i & k) == 0) && (v[i] > v[l])) || (((i & k) != 0) && (v[i] < v[l]))) begin
-                            t    = v[i];
-                            v[i] = v[l];
-                            v[l] = t;
-                        end
-                    end
+    genvar s, i;
+    generate
+        for (s = 0; s < 6; s = s + 1) begin : g_stage
+            // (block size K, compare distance J) per stage of the 8-input bitonic network
+            localparam integer K = (s == 0) ? 2 : (s < 3) ? 4 : 8;
+            localparam integer J = (s == 0 || s == 2 || s == 5) ? 1 : (s == 3) ? 4 : 2;
+            for (i = 0; i < 8; i = i + 1) begin : g_lane
+                localparam integer L = i ^ J;
+                if (L > i) begin : g_cmp
+                    wire [7:0] a = st[s*64 + i*8 +: 8];
+                    wire [7:0] b = st[s*64 + L*8 +: 8];
+                    wire swap = ((i & K) != 0) ? (a < b) : (a > b);
+                    assign st[(s+1)*64 + i*8 +: 8] = swap ? b : a;
+                    assign st[(s+1)*64 + L*8 +: 8] = swap ? a : b;
                 end
             end
         end
-    end
+    endgenerate
 
-    integer m;
     always @(posedge clk or negedge rst_n) begin
-        if (!rst_n)
-            keys_out <= 0;
-        else
-            for (m = 0; m < 8; m = m + 1)
-                keys_out[m*8 +: 8] <= v[m];
+        if (!rst_n) keys_out <= 0;
+        else keys_out <= st[6*64 +: 64];
     end
 endmodule

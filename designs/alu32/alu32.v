@@ -37,7 +37,7 @@ module alu32 (
             4'd7:  res = {1'b0, $signed(a_q) >>> b_q[4:0]};
             4'd8:  res = {32'd0, $signed(a_q) < $signed(b_q)};
             4'd9:  res = {32'd0, a_q < b_q};
-            4'd10: res = {1'b0, a_q[15:0] * b_q[15:0]};
+            4'd10: res = {1'b0, {16'd0, a_q[15:0]} * {16'd0, b_q[15:0]}};
             4'd11: res = {1'b0, ~(a_q | b_q)};
             default: res = 33'd0;
         endcase
