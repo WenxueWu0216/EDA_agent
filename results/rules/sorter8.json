@@ -1,0 +1,554 @@
+{
+  "design": "sorter8",
+  "target_period": 7.57,
+  "policy": "rules",
+  "max_rounds": 8,
+  "area_tolerance": 0.1,
+  "stop_after": "grt",
+  "rtl_digest": "54a93a55a24f5c7581b0d455c4bcf45ddea420d72750e5727b78ab56330640cc",
+  "started": "2026-12-07T20:28:41",
+  "rounds": [
+    {
+      "round": 0,
+      "changes": {},
+      "rationale": "baseline",
+      "source": "baseline",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.92,
+      "tns": -47.367,
+      "hold_wns": 1.077,
+      "area": 25079.0,
+      "area_delta_pct": 0.0,
+      "equivalence": {
+        "rtl_vs_synth": "equivalent",
+        "rtl_vs_pnr": "equivalent"
+      },
+      "accepted": true,
+      "reasons": [],
+      "runtime_s": 263.4,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "keys_q[34]$_DFF_PN0_",
+        "end": "keys_out[53]$_DFF_PN0_",
+        "slack": -0.92,
+        "data_delay": 8.372,
+        "cell_delay": 8.327,
+        "wire_delay": 0.047,
+        "logic_depth": 57,
+        "max_fanout": 11,
+        "max_slew": 0.288,
+        "worst_cell": "sky130_fd_sc_hd__dfrtp_1 0.392ns fanout=2",
+        "common_cells": {
+          "nand2": 18,
+          "ha": 6,
+          "inv": 6,
+          "buf": 5,
+          "nand3": 5
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 1,
+      "changes": {
+        "abc_area": false
+      },
+      "rationale": "worst reg2reg path has 57 logic levels; map with the ABC speed script",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": false,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -3.905,
+      "tns": -238.415,
+      "hold_wns": 1.126,
+      "area": 26936.0,
+      "area_delta_pct": 7.4,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "no timing improvement (WNS -3.905 vs best -0.920, TNS -238.415 vs -47.367)"
+      ],
+      "runtime_s": 192.4,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "keys_q[17]$_DFF_PN0_",
+        "end": "keys_out[36]$_DFF_PN0_",
+        "slack": -3.905,
+        "data_delay": 11.386,
+        "cell_delay": 11.333,
+        "wire_delay": 0.049,
+        "logic_depth": 54,
+        "max_fanout": 9,
+        "max_slew": 1.048,
+        "worst_cell": "sky130_fd_sc_hd__a22oi_1 0.866ns fanout=1",
+        "common_cells": {
+          "buf": 9,
+          "o21ai": 8,
+          "ha": 6,
+          "a21oi": 5,
+          "o21a": 3
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 2,
+      "changes": {
+        "setup_slack_margin": 0.46
+      },
+      "rationale": "WNS -0.920ns; ask repair_timing to over-fix by 0.46ns",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.46,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.92,
+      "tns": -47.367,
+      "hold_wns": 1.077,
+      "area": 25079.0,
+      "area_delta_pct": 0.0,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "no timing improvement (WNS -0.920 vs best -0.920, TNS -47.367 vs -47.367)"
+      ],
+      "runtime_s": 250.0,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "keys_q[34]$_DFF_PN0_",
+        "end": "keys_out[53]$_DFF_PN0_",
+        "slack": -0.92,
+        "data_delay": 8.372,
+        "cell_delay": 8.327,
+        "wire_delay": 0.047,
+        "logic_depth": 57,
+        "max_fanout": 11,
+        "max_slew": 0.288,
+        "worst_cell": "sky130_fd_sc_hd__dfrtp_1 0.392ns fanout=2",
+        "common_cells": {
+          "nand2": 18,
+          "ha": 6,
+          "inv": 6,
+          "buf": 5,
+          "nand3": 5
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 3,
+      "changes": {
+        "clock_period_scale": 0.9
+      },
+      "rationale": "over-constrain the flow clock to 0.90x the target period",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 0.9,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.854,
+      "tns": -51.21,
+      "hold_wns": 1.062,
+      "area": 25483.0,
+      "area_delta_pct": 1.61,
+      "equivalence": {
+        "rtl_vs_synth": "equivalent",
+        "rtl_vs_pnr": "equivalent"
+      },
+      "accepted": true,
+      "reasons": [],
+      "runtime_s": 230.9,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "keys_q[12]$_DFF_PN0_",
+        "end": "keys_out[26]$_DFF_PN0_",
+        "slack": -0.854,
+        "data_delay": 8.309,
+        "cell_delay": 8.271,
+        "wire_delay": 0.038,
+        "logic_depth": 53,
+        "max_fanout": 16,
+        "max_slew": 0.266,
+        "worst_cell": "sky130_fd_sc_hd__dfrtp_1 0.373ns fanout=1",
+        "common_cells": {
+          "nand2": 12,
+          "ha": 6,
+          "nand3": 6,
+          "nor2": 5,
+          "inv": 4
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 4,
+      "changes": {
+        "max_fanout": 16
+      },
+      "rationale": "max fanout on the worst path is 16; cap fanout at 16 to force buffering",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 0.9,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 16,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -2.097,
+      "tns": -98.245,
+      "hold_wns": 0.962,
+      "area": 27927.0,
+      "area_delta_pct": 11.36,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "area 27927um^2 is +11.4% vs baseline, over the 10% budget",
+        "no timing improvement (WNS -2.097 vs best -0.854, TNS -98.245 vs -51.210)"
+      ],
+      "runtime_s": 203.7,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "keys_q[3]$_DFF_PN0_",
+        "end": "keys_out[46]$_DFF_PN0_",
+        "slack": -2.097,
+        "data_delay": 9.544,
+        "cell_delay": 9.506,
+        "wire_delay": 0.033,
+        "logic_depth": 62,
+        "max_fanout": 16,
+        "max_slew": 1.159,
+        "worst_cell": "sky130_fd_sc_hd__a211oi_1 0.902ns fanout=1",
+        "common_cells": {
+          "nand2": 23,
+          "buf": 9,
+          "ha": 6,
+          "nand3": 4,
+          "inv": 3
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 5,
+      "changes": {
+        "core_utilization": 40,
+        "place_density": 0.55
+      },
+      "rationale": "wire delay is 0% of the path; lower utilization to 40% and density to 0.55",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 0.9,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 40,
+        "place_density": 0.55,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.539,
+      "tns": -29.626,
+      "hold_wns": 1.096,
+      "area": 25800.0,
+      "area_delta_pct": 2.87,
+      "equivalence": {
+        "rtl_vs_synth": "equivalent",
+        "rtl_vs_pnr": "equivalent"
+      },
+      "accepted": true,
+      "reasons": [],
+      "runtime_s": 225.9,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "keys_q[3]$_DFF_PN0_",
+        "end": "keys_out[40]$_DFF_PN0_",
+        "slack": -0.539,
+        "data_delay": 7.995,
+        "cell_delay": 7.966,
+        "wire_delay": 0.022,
+        "logic_depth": 59,
+        "max_fanout": 16,
+        "max_slew": 0.378,
+        "worst_cell": "sky130_fd_sc_hd__dfrtp_1 0.420ns fanout=2",
+        "common_cells": {
+          "nand2": 19,
+          "inv": 7,
+          "ha": 6,
+          "buf": 6,
+          "nand3": 5
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 6,
+      "changes": {
+        "core_utilization": 30,
+        "place_density": 0.5
+      },
+      "rationale": "wire delay is 0% of the path; lower utilization to 30% and density to 0.5",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 0.9,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 30,
+        "place_density": 0.5,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.698,
+      "tns": -42.367,
+      "hold_wns": 1.092,
+      "area": 25691.0,
+      "area_delta_pct": 2.44,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "no timing improvement (WNS -0.698 vs best -0.539, TNS -42.367 vs -29.626)"
+      ],
+      "runtime_s": 206.2,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "keys_q[7]$_DFF_PN0_",
+        "end": "keys_out[4]$_DFF_PN0_",
+        "slack": -0.698,
+        "data_delay": 8.16,
+        "cell_delay": 8.131,
+        "wire_delay": 0.025,
+        "logic_depth": 56,
+        "max_fanout": 17,
+        "max_slew": 0.325,
+        "worst_cell": "sky130_fd_sc_hd__dfrtp_1 0.413ns fanout=2",
+        "common_cells": {
+          "nand2": 11,
+          "nor2": 7,
+          "ha": 6,
+          "buf": 6,
+          "nand3": 6
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 7,
+      "changes": {
+        "place_repair_timing": true
+      },
+      "rationale": "repair setup timing already after global placement",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 0.9,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 40,
+        "place_density": 0.55,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": true,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.584,
+      "tns": -34.161,
+      "hold_wns": 1.086,
+      "area": 27326.0,
+      "area_delta_pct": 8.96,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "no timing improvement (WNS -0.584 vs best -0.539, TNS -34.161 vs -29.626)"
+      ],
+      "runtime_s": 232.5,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "keys_q[15]$_DFF_PN0_",
+        "end": "keys_out[45]$_DFF_PN0_",
+        "slack": -0.584,
+        "data_delay": 8.097,
+        "cell_delay": 8.07,
+        "wire_delay": 0.018,
+        "logic_depth": 63,
+        "max_fanout": 8,
+        "max_slew": 0.301,
+        "worst_cell": "sky130_fd_sc_hd__dfrtp_1 0.401ns fanout=1",
+        "common_cells": {
+          "nand2": 18,
+          "buf": 11,
+          "ha": 6,
+          "inv": 5,
+          "nand3": 5
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 8,
+      "changes": {
+        "setup_slack_margin": 0.27
+      },
+      "rationale": "WNS -0.539ns; ask repair_timing to over-fix by 0.27ns",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 0.9,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 40,
+        "place_density": 0.55,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.27,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.539,
+      "tns": -29.626,
+      "hold_wns": 1.096,
+      "area": 25800.0,
+      "area_delta_pct": 2.87,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "no timing improvement (WNS -0.539 vs best -0.539, TNS -29.626 vs -29.626)"
+      ],
+      "runtime_s": 212.3,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "keys_q[3]$_DFF_PN0_",
+        "end": "keys_out[40]$_DFF_PN0_",
+        "slack": -0.539,
+        "data_delay": 7.995,
+        "cell_delay": 7.966,
+        "wire_delay": 0.022,
+        "logic_depth": 59,
+        "max_fanout": 16,
+        "max_slew": 0.378,
+        "worst_cell": "sky130_fd_sc_hd__dfrtp_1 0.420ns fanout=2",
+        "common_cells": {
+          "nand2": 19,
+          "inv": 7,
+          "ha": 6,
+          "buf": 6,
+          "nand3": 5
+        }
+      },
+      "llm": {}
+    }
+  ],
+  "final": {
+    "status": "not_fixed",
+    "wns": -0.539,
+    "tns": -29.626,
+    "hold_wns": 1.096,
+    "area": 25800.0,
+    "area_delta_pct": 2.87,
+    "baseline_wns": -0.92,
+    "baseline_tns": -47.367,
+    "baseline_area": 25079.0,
+    "rounds_used": 8,
+    "accepted": 2,
+    "rejected": 6,
+    "best_settings": {
+      "clock_period_scale": 0.9,
+      "clock_uncertainty": 0.0,
+      "max_fanout": 0,
+      "abc_area": true,
+      "core_utilization": 40,
+      "place_density": 0.55,
+      "timing_driven_placement": true,
+      "setup_slack_margin": 0.0,
+      "tns_end_percent": 100,
+      "place_repair_timing": false,
+      "gate_cloning": true,
+      "pin_swap": true,
+      "last_gasp": true
+    },
+    "changes_from_baseline": {
+      "clock_period_scale": 0.9,
+      "core_utilization": 40,
+      "place_density": 0.55
+    }
+  }
+}

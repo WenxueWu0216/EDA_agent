@@ -1,0 +1,531 @@
+{
+  "design": "crc32",
+  "target_period": 2.76,
+  "policy": "rules",
+  "max_rounds": 8,
+  "area_tolerance": 0.1,
+  "stop_after": "grt",
+  "rtl_digest": "a0dfe3e9121232fc6f6cb9f5338febd102e920932354db54efdd3216afdfdd8d",
+  "started": "2026-12-07T20:50:30",
+  "rounds": [
+    {
+      "round": 0,
+      "changes": {},
+      "rationale": "baseline",
+      "source": "baseline",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.469,
+      "tns": -12.603,
+      "hold_wns": 0.485,
+      "area": 10389.0,
+      "area_delta_pct": 0.0,
+      "equivalence": {
+        "rtl_vs_synth": "equivalent",
+        "rtl_vs_pnr": "equivalent"
+      },
+      "accepted": true,
+      "reasons": [],
+      "runtime_s": 82.2,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "crc[0]$_DFFE_PN1P_",
+        "end": "crc[22]$_DFFE_PN1P_",
+        "slack": -0.469,
+        "data_delay": 3.168,
+        "cell_delay": 3.139,
+        "wire_delay": 0.026,
+        "logic_depth": 28,
+        "max_fanout": 8,
+        "max_slew": 0.197,
+        "worst_cell": "sky130_fd_sc_hd__dfstp_2 0.613ns fanout=4",
+        "common_cells": {
+          "nand2": 18,
+          "inv": 5,
+          "xor2": 2,
+          "dfstp": 1,
+          "buf": 1
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 1,
+      "changes": {
+        "abc_area": false
+      },
+      "rationale": "worst reg2reg path has 28 logic levels; map with the ABC speed script",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": false,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.949,
+      "tns": -23.065,
+      "hold_wns": 0.537,
+      "area": 7572.0,
+      "area_delta_pct": -27.12,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "no timing improvement (WNS -0.949 vs best -0.469, TNS -23.065 vs -12.603)"
+      ],
+      "runtime_s": 36.6,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "crc[5]$_DFFE_PN1P_",
+        "end": "crc[20]$_DFFE_PN1P_",
+        "slack": -0.949,
+        "data_delay": 3.622,
+        "cell_delay": 3.612,
+        "wire_delay": 0.009,
+        "logic_depth": 14,
+        "max_fanout": 6,
+        "max_slew": 0.293,
+        "worst_cell": "sky130_fd_sc_hd__dfstp_2 0.631ns fanout=3",
+        "common_cells": {
+          "xnor2": 3,
+          "buf": 3,
+          "xor2": 3,
+          "xnor3": 3,
+          "dfstp": 1
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 2,
+      "changes": {
+        "setup_slack_margin": 0.23
+      },
+      "rationale": "WNS -0.469ns; ask repair_timing to over-fix by 0.23ns",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.23,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.694,
+      "tns": -17.124,
+      "hold_wns": 0.477,
+      "area": 10341.0,
+      "area_delta_pct": -0.46,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "no timing improvement (WNS -0.694 vs best -0.469, TNS -17.124 vs -12.603)"
+      ],
+      "runtime_s": 76.7,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "crc[0]$_DFFE_PN1P_",
+        "end": "crc[19]$_DFFE_PN1P_",
+        "slack": -0.694,
+        "data_delay": 3.38,
+        "cell_delay": 3.356,
+        "wire_delay": 0.018,
+        "logic_depth": 29,
+        "max_fanout": 7,
+        "max_slew": 0.314,
+        "worst_cell": "sky130_fd_sc_hd__dfstp_2 0.619ns fanout=4",
+        "common_cells": {
+          "nand2": 24,
+          "inv": 2,
+          "dfstp": 1,
+          "buf": 1,
+          "nand3": 1
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 3,
+      "changes": {
+        "clock_period_scale": 0.9
+      },
+      "rationale": "over-constrain the flow clock to 0.90x the target period",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 0.9,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.566,
+      "tns": -14.807,
+      "hold_wns": 0.465,
+      "area": 10483.0,
+      "area_delta_pct": 0.9,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "no timing improvement (WNS -0.566 vs best -0.469, TNS -14.807 vs -12.603)"
+      ],
+      "runtime_s": 93.9,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "crc[0]$_DFFE_PN1P_",
+        "end": "crc[26]$_DFFE_PN1P_",
+        "slack": -0.566,
+        "data_delay": 3.252,
+        "cell_delay": 3.226,
+        "wire_delay": 0.022,
+        "logic_depth": 29,
+        "max_fanout": 7,
+        "max_slew": 0.168,
+        "worst_cell": "sky130_fd_sc_hd__dfstp_2 0.594ns fanout=4",
+        "common_cells": {
+          "nand2": 21,
+          "buf": 3,
+          "nor2": 2,
+          "dfstp": 1,
+          "inv": 1
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 4,
+      "changes": {
+        "place_repair_timing": true
+      },
+      "rationale": "repair setup timing already after global placement",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 0,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": true,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": false,
+      "wns": null,
+      "tns": null,
+      "hold_wns": null,
+      "area": null,
+      "area_delta_pct": null,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "flow failed: make: Leaving directory '/OpenROAD-flow-scripts/flow'"
+      ],
+      "runtime_s": 83.9,
+      "top_path": null,
+      "llm": {}
+    },
+    {
+      "round": 5,
+      "changes": {
+        "max_fanout": 16
+      },
+      "rationale": "max fanout on the worst path is 8; cap fanout at 16 to force buffering",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 16,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.446,
+      "tns": -11.86,
+      "hold_wns": 0.472,
+      "area": 10419.0,
+      "area_delta_pct": 0.29,
+      "equivalence": {
+        "rtl_vs_synth": "equivalent",
+        "rtl_vs_pnr": "equivalent"
+      },
+      "accepted": true,
+      "reasons": [],
+      "runtime_s": 81.5,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "crc[1]$_DFFE_PN1P_",
+        "end": "crc[18]$_DFFE_PN1P_",
+        "slack": -0.446,
+        "data_delay": 3.151,
+        "cell_delay": 3.127,
+        "wire_delay": 0.022,
+        "logic_depth": 29,
+        "max_fanout": 8,
+        "max_slew": 0.173,
+        "worst_cell": "sky130_fd_sc_hd__dfstp_2 0.622ns fanout=3",
+        "common_cells": {
+          "nand2": 20,
+          "inv": 4,
+          "dfstp": 1,
+          "nor2": 1,
+          "buf": 1
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 6,
+      "changes": {
+        "setup_slack_margin": 0.22
+      },
+      "rationale": "WNS -0.446ns; ask repair_timing to over-fix by 0.22ns",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 16,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.22,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.526,
+      "tns": -14.05,
+      "hold_wns": 0.268,
+      "area": 10923.0,
+      "area_delta_pct": 5.14,
+      "equivalence": {},
+      "accepted": false,
+      "reasons": [
+        "no timing improvement (WNS -0.526 vs best -0.446, TNS -14.050 vs -11.860)"
+      ],
+      "runtime_s": 94.5,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "crc[0]$_DFFE_PN1P_",
+        "end": "crc[19]$_DFFE_PN1P_",
+        "slack": -0.526,
+        "data_delay": 3.232,
+        "cell_delay": 3.206,
+        "wire_delay": 0.024,
+        "logic_depth": 30,
+        "max_fanout": 8,
+        "max_slew": 0.196,
+        "worst_cell": "sky130_fd_sc_hd__dfstp_2 0.570ns fanout=4",
+        "common_cells": {
+          "nand2": 22,
+          "inv": 3,
+          "nand3": 2,
+          "dfstp": 1,
+          "buf": 1
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 7,
+      "changes": {
+        "max_fanout": 12
+      },
+      "rationale": "max fanout on the worst path is 8; cap fanout at 12 to force buffering",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 12,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.413,
+      "tns": -11.075,
+      "hold_wns": 0.24,
+      "area": 10252.0,
+      "area_delta_pct": -1.32,
+      "equivalence": {
+        "rtl_vs_synth": "equivalent",
+        "rtl_vs_pnr": "equivalent"
+      },
+      "accepted": true,
+      "reasons": [],
+      "runtime_s": 88.4,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "crc[1]$_DFFE_PN1P_",
+        "end": "crc[10]$_DFFE_PN1P_",
+        "slack": -0.413,
+        "data_delay": 3.103,
+        "cell_delay": 3.089,
+        "wire_delay": 0.011,
+        "logic_depth": 23,
+        "max_fanout": 7,
+        "max_slew": 0.249,
+        "worst_cell": "sky130_fd_sc_hd__dfstp_2 0.553ns fanout=3",
+        "common_cells": {
+          "nand2": 10,
+          "buf": 4,
+          "xor2": 3,
+          "inv": 2,
+          "nand3": 2
+        }
+      },
+      "llm": {}
+    },
+    {
+      "round": 8,
+      "changes": {
+        "max_fanout": 8
+      },
+      "rationale": "max fanout on the worst path is 7; cap fanout at 8 to force buffering",
+      "source": "rules",
+      "settings": {
+        "clock_period_scale": 1.0,
+        "clock_uncertainty": 0.0,
+        "max_fanout": 8,
+        "abc_area": true,
+        "core_utilization": 50,
+        "place_density": 0.6,
+        "timing_driven_placement": true,
+        "setup_slack_margin": 0.0,
+        "tns_end_percent": 100,
+        "place_repair_timing": false,
+        "gate_cloning": true,
+        "pin_swap": true,
+        "last_gasp": true
+      },
+      "flow_ok": true,
+      "wns": -0.41,
+      "tns": -10.933,
+      "hold_wns": 0.34,
+      "area": 10609.0,
+      "area_delta_pct": 2.12,
+      "equivalence": {
+        "rtl_vs_synth": "equivalent",
+        "rtl_vs_pnr": "equivalent"
+      },
+      "accepted": true,
+      "reasons": [],
+      "runtime_s": 93.3,
+      "top_path": {
+        "kind": "reg2reg",
+        "start": "crc[0]$_DFFE_PN1P_",
+        "end": "crc[27]$_DFFE_PN1P_",
+        "slack": -0.41,
+        "data_delay": 3.102,
+        "cell_delay": 3.076,
+        "wire_delay": 0.021,
+        "logic_depth": 28,
+        "max_fanout": 8,
+        "max_slew": 0.244,
+        "worst_cell": "sky130_fd_sc_hd__dfstp_2 0.574ns fanout=4",
+        "common_cells": {
+          "nand2": 21,
+          "inv": 2,
+          "nor2": 2,
+          "dfstp": 1,
+          "buf": 1
+        }
+      },
+      "llm": {}
+    }
+  ],
+  "final": {
+    "status": "not_fixed",
+    "wns": -0.41,
+    "tns": -10.933,
+    "hold_wns": 0.34,
+    "area": 10609.0,
+    "area_delta_pct": 2.12,
+    "baseline_wns": -0.469,
+    "baseline_tns": -12.603,
+    "baseline_area": 10389.0,
+    "rounds_used": 8,
+    "accepted": 3,
+    "rejected": 5,
+    "best_settings": {
+      "clock_period_scale": 1.0,
+      "clock_uncertainty": 0.0,
+      "max_fanout": 8,
+      "abc_area": true,
+      "core_utilization": 50,
+      "place_density": 0.6,
+      "timing_driven_placement": true,
+      "setup_slack_margin": 0.0,
+      "tns_end_percent": 100,
+      "place_repair_timing": false,
+      "gate_cloning": true,
+      "pin_swap": true,
+      "last_gasp": true
+    },
+    "changes_from_baseline": {
+      "max_fanout": 8
+    }
+  }
+}
